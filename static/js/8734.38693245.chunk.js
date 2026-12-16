@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkjx3_aoxue_wu_calc=globalThis.webpackChunkjx3_aoxue_wu_calc||[]).push([[8734],{8734(a,e,c){c.r(e),c.d(e,{"\u7279\u6b8a\u89c4\u5219":()=>u});const u={"\u52a0\u8f7d\u6784\u9020\u5668":async()=>{const a=(await Promise.all([c.e(6357),c.e(6634)]).then(c.bind(c,36357))).default;return e=>new a(e)}}}}]);

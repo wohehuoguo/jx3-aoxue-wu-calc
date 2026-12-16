@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkjx3_aoxue_wu_calc=globalThis.webpackChunkjx3_aoxue_wu_calc||[]).push([[9992],{9992(a,c,e){e.r(c),e.d(c,{default:()=>_});var u=e(44820);const _=[`${u.h}/bg_axzy_1-a0376ee268.jpg`,`${u.h}/axzy-c8df645f18.webp`]}}]);

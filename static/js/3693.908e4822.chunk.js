@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkjx3_aoxue_wu_calc=globalThis.webpackChunkjx3_aoxue_wu_calc||[]).push([[3693],{96074(a,e,u){u.r(e),u.d(e,{default:()=>c});var h=u(44820);const b=`${h.h}/shanhaiyuanliu-a75feed7ed.webp`,c=[`${h.h}/bg_fsj_1-980b524e68.jpg`,`${h.h}/fsj-346cb58e37.webp`,b]}}]);

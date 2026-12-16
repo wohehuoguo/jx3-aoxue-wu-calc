@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkjx3_aoxue_wu_calc=globalThis.webpackChunkjx3_aoxue_wu_calc||[]).push([[2248],{12248(e,a,u){u.d(a,{M:()=>o,t:()=>l});var c=u(41498);const t=(0,c.createContext)(null),l=t.Provider,o=()=>(0,c.useContext)(t)||{}}}]);
