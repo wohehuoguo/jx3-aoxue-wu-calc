@@ -1,0 +1,47 @@
+.fumo-select.ant-select.ant-select-in-form-item {
+  width: 110px;
+}
+
+.fumo-diff-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fumo-diff-name-wrap {
+  min-width: 80px;
+}
+
+.fumo-diff-right {
+  margin-left: 32px;
+}
+
+.fumo-name-number {
+  margin-left: 2px;
+  padding-right: 8px;
+}
+
+.fumo-name-orange {
+  color: #f90;
+}
+
+.fumo-name-green {
+  color: rgb(0, 128, 128);
+}
+
+.fumo-name-purple {
+  color: #ff2dff;
+}
+
+.fumo-name-blue {
+  color: rgb(0, 126, 255);
+}
+
+@media (max-width: 760px), (max-width: 1024px) and (pointer: coarse) {
+  .fumo-select.ant-select.ant-select-in-form-item {
+    width: 100%;
+  }
+  .fumo-diff-right {
+    margin-left: 8px;
+  }
+}

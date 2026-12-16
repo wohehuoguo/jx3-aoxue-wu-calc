@@ -1,0 +1,118 @@
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-right: 20px;
+  height: 22px;
+  justify-content: space-between;
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.title {
+  font-size: 16px;
+  margin: 0;
+  margin-right: 12px;
+}
+
+.help {
+  color: #f90;
+  margin-right: 12px;
+  font-size: 14px;
+}
+
+.btns {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+
+  :global {
+    .ant-btn {
+      margin-left: 8px;
+    }
+  }
+}
+
+.checkbox {
+  :global {
+    .ant-checkbox + span {
+      padding-right: 0;
+    }
+  }
+}
+
+.btnItem {
+  padding-left: 8px;
+  padding-right: 8px;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #a8a8a8;
+  line-height: 22px;
+}
+
+.btnLabel {
+  font-size: 14px;
+  font-weight: 500;
+  margin-right: 8px;
+}
+
+.select {
+  height: 22px;
+}
+
+@media (max-width: 760px), (max-width: 1024px) and (any-pointer: coarse) {
+  .header {
+    height: auto;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 32px;
+  }
+
+  .wrapper {
+    flex: none;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  .title,
+  .help {
+    margin: 0;
+  }
+
+  .btns {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    :global(.ant-btn) {
+      height: 32px;
+      margin-left: 0;
+      padding-inline: 10px;
+    }
+  }
+
+  .btnItem {
+    flex: none;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .btnLabel {
+    flex: none;
+  }
+
+  .input {
+    width: 80px;
+  }
+
+  .select {
+    min-width: 110px;
+  }
+}

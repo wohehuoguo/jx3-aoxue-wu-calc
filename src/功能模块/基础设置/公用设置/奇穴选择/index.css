@@ -1,0 +1,129 @@
+.qixue-set-drawer-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qixue-set-drawer-title-tip {
+  font-size: 14px;
+  margin-left: 12px;
+  color: #f00;
+}
+
+.qixue-set-drawer .ant-drawer-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qixue-set-drawer-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1366px;
+}
+
+.qixue-set-drawer-wrap.qixue-set-drawer-wrap-small {
+  max-width: 428px;
+}
+
+.qixue-set-item {
+  /* width: 90px; */
+  margin: 0 12px;
+}
+
+.qixue-set-item-title {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.qixue-set-item-select {
+  height: unset;
+}
+
+.qixue-set-item-select-option {
+  display: flex;
+  align-items: center;
+  padding-right: 24px;
+}
+
+.qixue-set-item-select-img-wrap {
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-right: 8px;
+  margin-left: 2px;
+}
+
+.qixue-set-item-select-img {
+  width: 36px;
+  height: 36px;
+}
+
+.qixue-set-item-select-text {
+  font-size: 18px;
+  line-height: 32px;
+}
+
+.qixue-set-item-select.ant-select-single:not(.ant-select-customize-input) .ant-select-selector {
+  height: 90px;
+  padding: 0;
+  border-radius: 8px;
+  position: relative;
+}
+
+.qixue-set-item-select.ant-select-single.ant-select-show-arrow .ant-select-selection-item,
+.qixue-set-item-select.ant-select-single.ant-select-show-arrow .ant-select-selection-placeholder {
+  padding-right: 0;
+}
+
+.qixue-set-item-select.ant-select-single .ant-select-selector .ant-select-selection-item {
+  width: 90px;
+  display: block;
+  align-items: center;
+  justify-content: center;
+}
+
+.qixue-set-item-select .ant-select-selection-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.qixue-label {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.qixue-label:hover .qixue-label-text {
+  color: var(--ant-primary-color);
+}
+
+.qixue-label-img {
+  display: block;
+  margin: 0 auto;
+  width: 60%;
+  border-radius: 50%;
+}
+
+.qixue-label-text {
+  display: block;
+  width: 100%;
+  line-height: 22px;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.qixue-set-item-select-popup .ant-select-item-option-content {
+  display: flex;
+  align-items: center;
+}

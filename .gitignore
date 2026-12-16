@@ -1,0 +1,67 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+node/datasource/skill.txt
+node\datasource\skill.txt
+/.pnp
+.pnp.js
+/demo
+test.js
+shuadps.js
+/lua
+# testing
+/coverage
+
+# production
+/build
+# build.*
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+/package-lock.json
+/.idea/
+.idea/
+
+# claude
+CLAUDE.md
+.claude/
+
+# zcode（AI 会话的规划/过程文件）
+.zcode/
+
+# local build archive
+build.rar
+agent.md
+
+# temporary CDN compression staging
+/CDN待压缩/
+
+# TypeScript incremental build info
+tsconfig.tsbuildinfo
+
+# JCL parser and portable Windows build
+/.venv-portable
+/release
+/packages/jcl-parser/build
+/packages/jcl-parser/*.spec
+**/__pycache__/
+*.py[cod]
+
+.codebuddy/*
+.codebuddy
+.pnpm-store
+.deepseek
+
+/node/report.cjs
+/report.html
+/node/report-diff.cjs
+/report-diff.html

@@ -1,0 +1,29 @@
+.skill-chart {
+  width: 100%;
+  height: calc(100vh - 320px);
+}
+
+.skill-chart-tooltip .ant-tooltip-inner {
+  width: 320px;
+}
+
+.skill-chart-title {
+  display: inline-block;
+  text-align: center;
+  line-height: 20px;
+  margin-right: 16px;
+  font-size: 16px;
+}
+
+.skill-chart-title .anticon {
+  vertical-align: -1;
+  margin-left: 8px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+@media (max-width: 760px), (max-width: 1024px) and (pointer: coarse) {
+  .skill-chart {
+    height: 420px;
+  }
+}

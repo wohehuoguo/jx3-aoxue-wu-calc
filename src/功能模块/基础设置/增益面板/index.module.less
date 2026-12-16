@@ -1,0 +1,56 @@
+.收益分析 {
+  margin-top: 0px;
+}
+
+.收益标题 {
+  margin: 0 0 8px;
+}
+
+.收益入口 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  > button {
+    width: 100%;
+    height: 32px;
+    padding-inline: 8px;
+  }
+}
+
+.收起按钮 {
+  position: absolute;
+  top: min(32vh, 240px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 240px;
+  padding-right: 4px;
+  border: 0;
+  border-radius: 8px 0 0 8px;
+  background: var(--ant-primary-color);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.18);
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-primary-color);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 760px), (max-width: 1024px) and (pointer: coarse) {
+  .收起按钮 {
+    display: none;
+  }
+}
