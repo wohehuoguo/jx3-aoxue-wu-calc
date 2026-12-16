@@ -65,7 +65,7 @@ const 图片心法映射: Record<string, 跳转目标 | { options: 心法选项[
   dj: 'dj', // 毒经（五毒）
   tc: {
     options: [
-      { 名称: '傲血战意·悟', 图标: 'https://img.jx3box.com/image/xf/10026.png', 目标: 'w_axzy' },
+      { 名称: '傲血战意·悟', 图标: 'https://icon.jx3box.com/icon/100406.png', 目标: 'w_axzy' },
       { 名称: '傲血战意', 图标: 'https://img.jx3box.com/image/xf/10026.png', 目标: 'axzy' },
     ],
   },
