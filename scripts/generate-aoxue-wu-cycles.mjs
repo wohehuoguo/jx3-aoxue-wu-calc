@@ -86,8 +86,8 @@ function simulateAoxueWu(
   // 穿云·悟 贰式窗口（Buff 71000 持续 3 秒 = 48f）
   let chuanyun2End = 0
 
-  // 苍生铸世无猴戏标准起手：龙吟 → 穿云 → 灭 → 霹雳 → 龙牙 → 龙牙 → 力破 → 常态循环
-  const opener = useAssistant ? [] : ['龙吟', '穿云', '灭', '霹雳', '龙牙', '龙牙', '力破']
+  // 苍生铸世无猴戏标准起手：龙吟 → 穿云 → 灭 → 霹雳 → 龙牙 → 龙牙 → 力破 → 助手/手打循环
+  const opener = ['龙吟', '穿云', '灭', '霹雳', '龙牙', '龙牙', '力破']
   let openerIdx = 0
 
   let lipoWaves = 0
@@ -203,13 +203,18 @@ function simulateAoxueWu(
   }
 
   const getStopFrame = () => (lipoWaves >= targetLipoWaves ? lipoBuffEnd : T_SAFE_MAX)
-  const effectiveDelay = delayFrames + (useAssistant ? 2 : 0)
+  // 傲血战意·悟 96% 为 1.0s GCD 瞬发技能，武学助手轮询开销为 1 帧（区别于莫问·悟 3s 倒读条的 2 帧轮询）；
+  // 仅运功招式「力破万钧·悟」收尾切招保留额外 1 帧（共 2 帧）轮询
+  const effectiveDelay = delayFrames + (useAssistant ? 1 : 0)
+  let extraNextPoll = 0
 
   const canCastLongya = (now) => (now < longyaFollowupEnd || now >= cd.龙牙) && bleedStacks > 0
 
   while (t < getStopFrame()) {
-    if (castCount > 0 && effectiveDelay > 0) {
-      const delayedT = t + effectiveDelay
+    const stepDelay = effectiveDelay + extraNextPoll
+    extraNextPoll = 0
+    if (castCount > 0 && stepDelay > 0) {
+      const delayedT = t + stepDelay
       advanceEvents(delayedT)
       t = delayedT
       if (t >= getStopFrame()) break
@@ -234,11 +239,9 @@ function simulateAoxueWu(
         sk = '穿云'
       }
     } else {
-      // 理论手打上限：保证 15% 龙吟增伤、10% 穿云会心、15% 霹雳会心、徐如林 100% 不断，再优先力破/高伤对阵招式
+      // 理论手打上限（0 帧轮询）：优先保龙吟 15% 增伤与徐如林永动，绝不强插低伤穿云拖慢力破刷 CD
       if (t >= cd.龙吟 && t + 32 >= longyinBuffEnd) {
         sk = '龙吟'
-      } else if (bleedStacks > 0 && t + 16 >= cyCritEnd) {
-        sk = '穿云'
       } else if (t >= cd.灭) {
         sk = '灭'
       } else if (t >= cd.力破 && t < xurulinEnd) {
@@ -274,6 +277,7 @@ function simulateAoxueWu(
       }
       triggerXurulinCdr(hitT)
       onHit(hitT)
+      if (useAssistant) extraNextPoll = 1 // 运功招式收尾切招额外 1 帧轮询
       castCount += 1
       t = hitT
       continue
@@ -416,7 +420,7 @@ const files = [
       title: '武学助手·紫武（10波力破）',
       tag: '紫武·助手',
       provider: '16帧武学助手模拟',
-      note: '苍生铸世50级傲血战意·悟武学助手16帧模拟（含2帧固有轮询、灭绝篇永动徐如林减全对阵CD、龙吟15%秘章、霹雳12s+15%会心秘章、穿云两段+8s会心、龙牙双连发、力破60s刷CD至~28s，动态打满10波力破收尾约285~295秒）。',
+      note: '苍生铸世50级傲血战意·悟武学助手16帧模拟（瞬发1帧轮询/运功2帧轮询、标准无猴戏起手、灭绝篇永动徐如林减全对阵CD、龙吟15%秘章、霹雳12s+15%会心秘章、穿云两段+8s会心、龙牙双连发、力破60s刷CD，动态打满10波力破收尾）。',
       targetLipoWaves: 10,
       useAssistant: true,
     },
@@ -428,7 +432,7 @@ const files = [
       title: '理论手打上限·紫武（10波力破）',
       tag: '紫武·手打',
       provider: '16帧手打上限模拟',
-      note: '苍生铸世50级傲血战意·悟理论手打上限16帧模拟（无助手轮询，标准龙吟→穿云→灭→霹雳→双龙牙→力破起手并全覆盖15%增伤与25%双会心Buff，动态打满10波力破收尾约285~295秒）。',
+      note: '苍生铸世50级傲血战意·悟理论手打上限16帧模拟（0帧轮询，标准龙吟→穿云→灭→霹雳→双龙牙→力破起手，优先高伤对阵招式刷力破CD，动态打满10波力破收尾）。',
       targetLipoWaves: 10,
       useAssistant: false,
     },
